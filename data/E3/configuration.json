@@ -1,0 +1,18 @@
+{
+  "experiment": "E3",
+  "seed": 16104,
+  "execution_environment": "kaggle",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "device": "cpu",
+  "bias_evaluation": "x_previous + (1-t)*g, algebraically x-t*g",
+  "n": 96,
+  "dimension": 6,
+  "t": 0.7,
+  "K": 64,
+  "repeats": 12,
+  "selection_rule": "maximize minimum adjacent projected gap / projected range",
+  "x0_rule": "minimum minus range/(n-1)",
+  "near_duplicate_threshold": "64 * float64 epsilon * max(1,max(abs(x)))",
+  "output_directory": "/kaggle/working/report4/E3"
+}
