@@ -52,14 +52,6 @@ Experiment E5 uses the official MNIST training and test splits through Torchvisi
 
 Some configurations exhibit severe ill-conditioning or floating-point limitations. Reliability flags and recorded numerical failures are preserved where available, and descriptive numerical fits should not be interpreted as independently proved asymptotic laws.
 
-## Research Paper
-
-**Numerical Stability and Memorization in Two-Layer ReLU Networks: Revisiting a Finite-Sample Expressivity Construction**
-
-An accompanying LaTeX research manuscript is being developed to consolidate the mathematical framework, theoretical bounds, experimental findings, and broader implications of the five notebooks.
-
-The manuscript will examine how parameterization, projection geometry, floating-point precision, and label structure influence the practical realization of finite-sample neural-network memorization.
-
 ## References
 
 The following works provide the theoretical and numerical background for the experiments.
