@@ -1,41 +1,63 @@
-# Biweekly Report 4
+# Numerical Stability and Memorization in Two-Layer ReLU Networks: Revisiting a Finite-Sample Expressivity Construction
 
-## Candido Seneriches IV
+Two-layer rectified linear (ReLU) networks can interpolate arbitrary labels on finite collections of distinct inputs. However, the mathematical existence of an interpolating network doesn't necessarily guarantee that its parameters can be computed and evaluated accurately using finite-precision arithmetic, nor that successful memorization will translate into generalization.
 
-**Numerical Stability and Memorization in Two-Layer ReLU Networks: Revisiting a Finite-Sample Expressivity Construction**
+Thus, this project investigates the numerical properties of a constructive ReLU interpolation framework associated with Zhang et al. (2017) focusing on the relationship between finite-sample memorization, matrix conditioning, sample geometry, parameter sensitivity, and floating-point computation. Five computational experiments examine different aspects of this construction, connecting neural-network expressivity with numerical linear algebra, approximation theory, and statistical generalization.
 
-This report investigates the numerical reliability of finite-sample memorization in two-layer ReLU neural networks, building upon the constructive interpolation framework associated with Zhang et al. (2017). Although a network can theoretically interpolate arbitrary labels on a finite collection of suitably distinct inputs, the practical realization of this capability depends on numerical conditioning, parameterization, sample geometry, and floating-point precision.
+A central result is the inverse interpolation matrix bound, valid for the bias parameter $t > \frac{1}{2}$:
 
-Five Jupyter notebooks examine these factors through controlled numerical experiments, connecting neural-network expressivity with numerical linear algebra, approximation theory, and statistical generalization. Together, they investigate the distinction between the mathematical existence of an interpolating network, its computational accuracy, and its ability to make useful predictions on unseen data. A recurring quantity is the smallest gap between projected samples: for bias parameter $t>1/2$, the inverse interpolation matrix satisfies $`\|A^{-1}\|_\infty \le \frac{4}{(2t-1)g_{\min}}`$ (proved in E2), which links conditioning (E1, E3), the size of the output weights (E3, E5), and floating-point behavior (E4).
+```math
+\left\lVert A^{-1} \right\rVert_{\infty}
+\leq \frac{4}{(2t-1)g_{\min}}
+```
 
-## Jupyter Notebooks
+Where $g_{\min}$ denotes the minimum gap between consecutive interpolation points, including the auxiliary point. The bound is established in Experiment E2 as Proposition 1, and motivates the subsequent investigations of conditioning, projection geometry and output-weight sensitivity.
 
-### E1_conditioning_scaling.ipynb — Conditioning and Scaling
+the project distinguishes three related but separate questions:
+- **Expressivity:** Does an exact interpolating network exist?
+- **Numerical reliability**: Can its weights and outputs be computed accurately?
+- **Generalization**: Does interpolation of the training data imply useful predictions on unseen observations?
+
+## Experiments
+
+This project consists of five Jupyter notebooks, each addressing a different aspect of numerical stability and finite-sample memorization. 
+
+### E1 - Conditioning and Scaling
+
+**Notebook:** `E1_conditioning_scaling.ipynb`
 
 This experiment investigates how the spectral condition number of a two-layer ReLU interpolation matrix depends on sample count, projected input spacing, and hidden-neuron bias placement. Using uniform and nonuniform synthetic datasets, the experiment varies the bias parameter $t$ and estimates condition-number growth through singular-value decomposition.
 
 The results reveal distinct scaling behaviors. For $t=0.5$, fitted condition numbers exhibit approximately cubic growth over the tested range, whereas $t=0.7$ and $t=1.0$ exhibit approximately quadratic growth. The fitted exponents lie within 0.025 of the predicted values 3, 2 and 2. The $t=0.3$ configuration grows super-polynomially over the four estimates that remain reliable, consistent with geometric growth, before exceeding the numerical resolution of floating-point estimates; the growth rate itself is not measured. These findings illustrate how different parameterizations of the same theoretically invertible construction can exhibit markedly different numerical sensitivity.
 
-### E2_stability_bounds.ipynb — Recurrence Stability and Perturbation Bounds
+### E2: Recurrence Stability and Perturbation Bounds
+
+**Notebook**: `E2_stability_bounds.ipynb`
 
 This experiment investigates the recurrence governing the output weights of the ReLU interpolation network and its relationship to numerical sensitivity. The recurrence identifies three regimes determined by the bias parameter: amplification for $t < 1/2$, marginal propagation for $t = \frac{1}{2}$, and damping for $t > \frac{1}{2}$.
 
 The analysis proves two-sided bounds on the infinity norm of the inverse interpolation matrix, $`\frac{1}{tg_{\min}} \le \|A^{-1}\|_\infty \le \frac{4}{(2t-1)g_{\min}}`$ (the upper bound is sharp for uniform spacing), and checks them numerically using controlled sample spacing and alternating labels, which are the worst case for this construction. Perturbation experiments demonstrate how small changes in prescribed labels can produce substantially different changes in output weights. The results motivate the conditioning behavior observed in E1 through the recurrence structure (the bound concerns $\|A^{-1}\|_\infty$ rather than $\kappa_2$ directly) while distinguishing mathematical sensitivity from floating-point solution accuracy.
 
 
-### E3_projection_geometry.ipynb — Projection Geometry and Conditioning
+### E3: Projection Geometry and Conditioning
+
+**Notebook**: `E3_projection_geometry.ipynb`
 
 This experiment investigates how projecting multidimensional observations onto a single axis influences the numerical conditioning of the resulting ReLU interpolation matrix. Using a fixed synthetic dataset in six dimensions, it compares random projections, principal component analysis (PCA), class-mean directions, and a best-of-K random-search strategy that favors larger normalized minimum projected gaps.
 
 The results show that the condition number is roughly inversely proportional to the normalized minimum projected gap $G(a)$ over the tested directions. A scale-invariant inequality derived from the E2 bound shows that a small $G(a)$ forces ill-conditioning; the interval it gives is wide, so the tightness of the observed relationship is an empirical finding for this dataset. The spacing-based random-search strategy is never worse than the random baseline and is strictly better in most repetitions. PCA yields a larger condition number than every random direction on this dataset, illustrating that maximizing projected variance does not prevent closely spaced observations (a single deterministic observation, not a general claim). For the smooth targets used, the output weights are controlled by a boundary divided difference tied to the projected range rather than by the condition number. The experiment highlights the importance of data representation and shows that projection objectives need not coincide with numerical stability objectives.
 
-### E4_floating_point_accuracy.ipynb — Floating-Point Accuracy
+### E4: Floating-Point Accuracy
+
+**Notebook:** `E4_floating_point_accuracy.ipynb`
 
 This experiment investigates how finite-precision arithmetic affects the computation and evaluation of theoretically exact ReLU interpolation networks. It compares Float32 and Float64 implementations using direct triangular substitution and recurrence-based weight calculations, alongside high-precision reference solutions.
 
 The analysis distinguishes the ideal mathematical interpolation problem from the matrix actually represented in floating-point arithmetic. In the strongly amplifying regime ($t=0.3$), the exact weights grow geometrically (about $10^{49}$ at $n=128$) and the interpolation residual and network-evaluation error grow without bound, even though a unique exact solution continues to exist; Float32 overflows at $n=128$. The computed weights themselves, however, remain accurate relative to the stored matrix, so the failure lies in evaluating sums of very large cancelling terms, with error of order $u\,\||A||w|\|$, not in the relative accuracy of the weights. For $t=0.5$ and $t=1.0$ the construction is exactly representable, with zero error, at power-of-two sample counts, and errors appear only at $n=96$. These findings demonstrate that mathematical interpolability does not guarantee accurate finite-precision evaluation of the interpolating network, and that a residual screen relative to the labels alone can misattribute large-weight effects to solver instability.
 
-### E5_label_structure.ipynb — Label Structure, Memorization, and Generalization
+### E5: Label Structure, Memorization, and Generalization
+
+**Notebook:** `E5_label_structure_ipynb`
 
 This experiment investigates how the arrangement of training labels influences the output weights and predictive behavior of a two-layer ReLU interpolation network. Using binary MNIST classification of handwritten digits 3 and 8, it compares original labels against randomly shuffled alternatives while holding the interpolation matrix fixed within each projection seed.
 
