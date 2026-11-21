@@ -1,0 +1,123 @@
+
+\documentclass[11pt,letterpaper]{article}
+
+% ==========================================
+% Encoding and Typography
+% ==========================================
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ==========================================
+% Mathematics
+% ==========================================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% ==========================================
+% Figures and Tables
+% ==========================================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ==========================================
+% Page Layout
+% ==========================================
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+
+% ==========================================
+% Bibliography and Hyperlinks
+% ==========================================
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,
+            linkcolor=blue,
+            citecolor=blue,
+            urlcolor=blue]{hyperref}
+
+% ==========================================
+% Theorem Environments
+% ==========================================
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ==========================================
+% Custom Mathematical Commands
+% ==========================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+
+
+% ==========================================
+% Document Information
+% ==========================================
+\title{Numerical Stability and Memorization in
+Two-Layer ReLU Networks}
+
+\author{Candido Seneriches IV}
+
+% ==========================================
+% Document
+% ==========================================
+\begin{document}
+
+\maketitle
+
+% ==========================================
+% Abstract
+% ==========================================
+\begin{abstract}
+
+Two-layer rectified linear unit (ReLU) networks can interpolate arbitrary labels on finite collections of distinct inputs, yet the existence of an exact interpolating solution does not guarantee its numerical reliability or predictive performance. This paper investigates the relationship between finite-sample memorization, numerical conditioning, and floating-point accuracy through a constructive ReLU interpolation framework. We derive the triangular structure of the interpolation matrix and analyze the recurrence governing its output weights, establishing bounds on the inverse matrix norm that depend on sample spacing and hidden-neuron bias placement. Five numerical experiments examine condition-number scaling, perturbation sensitivity, projection geometry, floating-point computation, and label structure. The results reveal distinct conditioning regimes determined by the bias parameter and demonstrate how small projected sample gaps contribute to ill-conditioning. In strongly amplifying regimes, computed output weights can remain accurate despite severe cancellation errors during network evaluation. Experiments with original and randomly shuffled MNIST labels further demonstrate that exact training interpolation does not necessarily imply generalization. Together, these findings distinguish mathematical expressivity from numerical realizability and statistical generalization, highlighting the importance of parameterization, sample geometry, and finite-precision arithmetic in constructive neural-network memorization.
+
+\end{abstract}
+
+% ==========================================
+% Main Sections
+% ==========================================
+
+\input{sections/introduction}
+
+\input{sections/mathematical_framework}
+
+\input{sections/conditioning_stability}
+
+\input{sections/experimental_methodology}
+
+\input{sections/numerical_results}
+
+\input{sections/discussion}
+
+\input{sections/conclusion}
+
+% ==========================================
+% References
+% ==========================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ==========================================
+% Appendices
+% ==========================================
+\appendix
+
+% Uncomment if supplementary material is needed.
+% \input{sections/appendix_derivations}
+
+\end{document}

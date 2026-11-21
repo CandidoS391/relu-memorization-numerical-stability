@@ -43,3 +43,43 @@ kaggle/temp/
 *.tmp
 *.bak
 *~
+
+
+# ==========================================
+# LaTeX Research Paper
+# ==========================================
+
+# Auxiliary compilation files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.lof
+paper/*.lot
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.synctex
+paper/*.xdv
+
+# Bibliography compilation artifacts
+paper/*.bbl
+paper/*.blg
+paper/*.bcf
+paper/*.run.xml
+
+# Temporary and intermediate files
+paper/*.nav
+paper/*.snm
+paper/*.vrb
+paper/*.dvi
+paper/*.ps
+paper/*.bak
+paper/*.tmp
+
+# LaTeX build directories
+paper/build/
+paper/out/
+
+# Generated manuscript PDF (during development)
+paper/*.pdf
