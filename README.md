@@ -18,6 +18,80 @@ the project distinguishes three related but separate questions:
 - **Numerical reliability**: Can its weights and outputs be computed accurately?
 - **Generalization**: Does interpolation of the training data imply useful predictions on unseen observations?
 
+## Repository
+
+The five Jupyter notebooks at the repository root run experiments E1–E5.
+
+```text
+.
+├── .gitignore
+├── E1_conditioning_scaling.ipynb
+├── E2_stability_bounds.ipynb
+├── E3_projection_geometry.ipynb
+├── E4_floating_point_accuracy.ipynb
+├── E5_label_structure.ipynb
+├── README.md
+├── data/
+│   ├── E1/
+│   │   ├── conditioning.csv
+│   │   ├── conditioning_nonuniform.png
+│   │   ├── conditioning_uniform.png
+│   │   ├── configuration.json
+│   │   ├── correctness_checks.csv
+│   │   ├── descriptive_fits.csv
+│   │   └── svd_benchmark.csv
+│   ├── E2/
+│   │   ├── bound_violations_for_review.csv
+│   │   ├── bounds.png
+│   │   ├── configuration.json
+│   │   ├── correctness_checks.csv
+│   │   ├── recurrence_states.csv
+│   │   ├── recurrence_states.png
+│   │   └── stability.csv
+│   ├── E3/
+│   │   ├── configuration.json
+│   │   ├── correctness_checks.csv
+│   │   ├── gap_distributions.png
+│   │   ├── projected_gaps.csv
+│   │   ├── projections.csv
+│   │   ├── spacing_vs_conditioning.png
+│   │   └── strategy_summary.csv
+│   ├── E4/
+│   │   ├── accuracy_all_attempts.csv
+│   │   ├── configuration.json
+│   │   ├── correctness_checks.csv
+│   │   ├── failures_and_warnings.csv
+│   │   ├── forward_error_inf.png
+│   │   ├── precision_residuals.png
+│   │   ├── relative_weight_error_ideal.png
+│   │   └── relative_weight_error_represented.png
+│   ├── E5/
+│   │   ├── condition_summary.csv
+│   │   ├── configuration.json
+│   │   ├── correctness_checks.csv
+│   │   ├── label_comparisons_all_attempts.csv
+│   │   ├── label_structure_weights.png
+│   │   ├── training_subset.csv
+│   │   └── weights_test_accuracy.png
+│   └── README.md
+└── paper/
+    ├── README.md
+    ├── main.tex
+    ├── references.bib
+    └── sections/
+        ├── appendix_derivations.tex
+        ├── conclusion.tex
+        ├── conditioning_stability.tex
+        ├── discussion.tex
+        ├── experimental_methodology.tex
+        ├── introduction.tex
+        ├── mathematical_framework.tex
+        └── numerical_results.tex
+```
+
+- `data/` stores saved experiment results, configurations, correctness checks, and figures. Its subdirectories cover conditioning and scaling (`E1/`), recurrence stability and perturbation bounds (`E2/`), projection geometry (`E3/`), floating-point accuracy (`E4/`), and label structure and generalization (`E5/`). [Data README](data/README.md)
+- `paper/` contains the research paper's LaTeX entry point and bibliography. Its `sections/` subdirectory holds the individual manuscript sections and appendix derivations. [Paper README](paper/README.md)
+
 ## Experiments
 
 This project consists of five Jupyter notebooks, each addressing a different aspect of numerical stability and finite-sample memorization. 
