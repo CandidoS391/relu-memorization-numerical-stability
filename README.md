@@ -2,7 +2,7 @@
 
 Two-layer rectified linear (ReLU) networks can interpolate arbitrary labels on finite collections of distinct inputs. However, the mathematical existence of an interpolating network doesn't necessarily guarantee that its parameters can be computed and evaluated accurately using finite-precision arithmetic, nor that successful memorization will translate into generalization.
 
-Thus, this project investigates the numerical properties of a constructive ReLU interpolation framework associated with Zhang et al. (2017) focusing on the relationship between finite-sample memorization, matrix conditioning, sample geometry, parameter sensitivity, and floating-point computation. Five computational experiments examine different aspects of this construction, connecting neural-network expressivity with numerical linear algebra, approximation theory, and statistical generalization.
+Thus, this project investigates the numerical properties of a constructive ReLU interpolation framework associated with Zhang et al. (2017), focusing on the relationship between finite-sample memorization, matrix conditioning, sample geometry, parameter sensitivity, and floating-point computation. Five computational experiments examine different aspects of this construction, connecting neural-network expressivity with numerical linear algebra, approximation theory, and statistical generalization.
 
 A central result is the inverse interpolation matrix bound, valid for the bias parameter $t > \frac{1}{2}$:
 
@@ -11,9 +11,9 @@ A central result is the inverse interpolation matrix bound, valid for the bias p
 \leq \frac{4}{(2t-1)g_{\min}}
 ```
 
-Where $g_{\min}$ denotes the minimum gap between consecutive interpolation points, including the auxiliary point. The bound is established in Experiment E2 as Proposition 1, and motivates the subsequent investigations of conditioning, projection geometry and output-weight sensitivity.
+Here, $g_{\min}$ denotes the minimum gap between consecutive interpolation points, including the auxiliary point. The bound is established in Experiment E2 as Proposition 1 and motivates the subsequent investigations of conditioning, projection geometry, and output-weight sensitivity.
 
-the project distinguishes three related but separate questions:
+The project distinguishes three related but separate questions:
 - **Expressivity:** Does an exact interpolating network exist?
 - **Numerical reliability**: Can its weights and outputs be computed accurately?
 - **Generalization**: Does interpolation of the training data imply useful predictions on unseen observations?
@@ -102,7 +102,7 @@ This project consists of five Jupyter notebooks, each addressing a different asp
 
 This experiment investigates how the spectral condition number of a two-layer ReLU interpolation matrix depends on sample count, projected input spacing, and hidden-neuron bias placement. Using uniform and nonuniform synthetic datasets, the experiment varies the bias parameter $t$ and estimates condition-number growth through singular-value decomposition.
 
-The results reveal distinct scaling behaviors. For $t=0.5$, fitted condition numbers exhibit approximately cubic growth over the tested range, whereas $t=0.7$ and $t=1.0$ exhibit approximately quadratic growth. The fitted exponents lie within 0.025 of the predicted values 3, 2 and 2. The $t=0.3$ configuration grows super-polynomially over the four estimates that remain reliable, consistent with geometric growth, before exceeding the numerical resolution of floating-point estimates; the growth rate itself is not measured. These findings illustrate how different parameterizations of the same theoretically invertible construction can exhibit markedly different numerical sensitivity.
+The results reveal distinct scaling behaviors. For $t=0.5$, fitted condition numbers exhibit approximately cubic growth over the tested range, whereas $t=0.7$ and $t=1.0$ exhibit approximately quadratic growth. The fitted exponents lie within 0.025 of the predicted values 3, 2, and 2. The $t=0.3$ configuration grows super-polynomially over the four estimates that remain reliable, consistent with geometric growth, before exceeding the numerical resolution of floating-point estimates; the growth rate itself is not measured. These findings illustrate how different parameterizations of the same theoretically invertible construction can exhibit markedly different numerical sensitivity.
 
 ### E2: Recurrence Stability and Perturbation Bounds
 
@@ -127,15 +127,15 @@ The results show that the condition number is roughly inversely proportional to 
 
 This experiment investigates how finite-precision arithmetic affects the computation and evaluation of theoretically exact ReLU interpolation networks. It compares Float32 and Float64 implementations using direct triangular substitution and recurrence-based weight calculations, alongside high-precision reference solutions.
 
-The analysis distinguishes the ideal mathematical interpolation problem from the matrix actually represented in floating-point arithmetic. In the strongly amplifying regime ($t=0.3$), the exact weights grow geometrically (about $10^{49}$ at $n=128$) and the interpolation residual and network-evaluation error grow without bound, even though a unique exact solution continues to exist; Float32 overflows at $n=128$. The computed weights themselves, however, remain accurate relative to the stored matrix, so the failure lies in evaluating sums of very large cancelling terms, with error of order $u\,\||A||w|\|$, not in the relative accuracy of the weights. For $t=0.5$ and $t=1.0$ the construction is exactly representable, with zero error, at power-of-two sample counts, and errors appear only at $n=96$. These findings demonstrate that mathematical interpolability does not guarantee accurate finite-precision evaluation of the interpolating network, and that a residual screen relative to the labels alone can misattribute large-weight effects to solver instability.
+The analysis distinguishes the ideal mathematical interpolation problem from the matrix actually represented in floating-point arithmetic. In the strongly amplifying regime ($t=0.3$), the exact weights grow geometrically (about $10^{49}$ at $n=128$) and the interpolation residual and network-evaluation error grow without bound, even though a unique exact solution continues to exist; Float32 overflows at $n=128$. The computed weights themselves, however, remain accurate relative to the stored matrix, so the failure lies in evaluating sums of very large cancelling terms, with error of order $u\,\||A||w|\|$, not in the relative accuracy of the weights. For $t=0.5$ and $t=1.0$, the construction is exactly representable, with zero error, at power-of-two sample counts, and errors appear only at $n=96$. These findings demonstrate that mathematical interpolability does not guarantee accurate finite-precision evaluation of the interpolating network, and that a residual screen relative to the labels alone can misattribute large-weight effects to solver instability.
 
 ### E5: Label Structure, Memorization, and Generalization
 
-**Notebook:** `E5_label_structure_ipynb`
+**Notebook:** `E5_label_structure.ipynb`
 
 This experiment investigates how the arrangement of training labels influences the output weights and predictive behavior of a two-layer ReLU interpolation network. Using binary MNIST classification of handwritten digits 3 and 8, it compares original labels against randomly shuffled alternatives while holding the interpolation matrix fixed within each projection seed.
 
-Both original and shuffled label configurations achieve accurate training interpolation. Shuffled labels produce more adjacent label transitions (roughly 78–107, against 33–37 for the original labels), but the output-weight magnitude is governed by whether a transition falls on a narrow projected gap, not by the transition count: for binary labels and $`\|w\|_\infty \le \frac{4}{(2t-1)g_{\min}}`$ and the weights vary widely across shuffles. Despite comparable memorization success, the original-label configurations achieve approximately 82–84% test accuracy, while shuffled-label configurations perform near chance level (a constant prediction scores 50.9% on the test split). No baseline classifier on the same projection was evaluated, so the contribution of the interpolating network to the original-label accuracy is not separated from that of the projection direction. These results illustrate that exact training interpolation does not imply generalization and that output-weight requirements depend on how the prescribed labels interact with the projected sample gaps.
+Both original and shuffled label configurations achieve accurate training interpolation. Shuffled labels produce more adjacent label transitions (roughly 78–107, against 33–37 for the original labels), but the output-weight magnitude is governed by whether a transition falls on a narrow projected gap, not by the transition count: for binary labels, $`\|w\|_\infty \le \frac{4}{(2t-1)g_{\min}}`$, and the weights vary widely across shuffles. Despite comparable memorization success, the original-label configurations achieve approximately 82–84% test accuracy, while shuffled-label configurations perform near chance level (a constant prediction scores 50.9% on the test split). No baseline classifier on the same projection was evaluated, so the contribution of the interpolating network to the original-label accuracy is not separated from that of the projection direction. These results illustrate that exact training interpolation does not imply generalization and that output-weight requirements depend on how the prescribed labels interact with the projected sample gaps.
 
 ## Experimental Data and Reproducibility
 
@@ -149,7 +149,7 @@ Experiment E5 uses the official MNIST training and test splits through Torchvisi
 
 Some configurations exhibit severe ill-conditioning or floating-point limitations. Reliability flags and recorded numerical failures are preserved where available, and descriptive numerical fits should not be interpreted as independently proved asymptotic laws.
 
-tatements labeled as propositions in the notebooks (the inverse-norm bounds in E2 and their consequences in E3 and E5) are proved; observed regularities, such as $\kappa_2\approx c/G(a)$ in E3, are empirical for the tested data.
+Statements labeled as propositions in the notebooks (the inverse-norm bounds in E2 and their consequences in E3 and E5) are proved; observed regularities, such as $\kappa_2\approx c/G(a)$ in E3, are empirical for the tested data.
 
 ## References
 
