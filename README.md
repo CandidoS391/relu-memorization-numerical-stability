@@ -171,7 +171,8 @@ code under the terms of the MIT License.
 
 ### Research Materials — CC BY 4.0
 
-
+All original research materials are licensed under the
+[Creative Commons Attribution 4.0 International License](LICENSE-CC-BY-4.0).
 
 These materials include:
 
