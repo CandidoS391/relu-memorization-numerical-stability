@@ -1,0 +1,42 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Candido Manuel Seneriches IV
+
+Numerical Stability and Memorization in Two-Layer ReLU Networks:
+Revisiting a Finite-Sample Expressivity Construction
+
+Repository:
+https://github.com/CandidoS391/relu-memorization-numerical-stability
+
+Except where otherwise noted, the original research materials
+contained in this repository are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0).
+
+This license applies to:
+
+- The research manuscript and its corresponding LaTeX sources.
+- Original mathematical exposition, proofs, and derivations.
+- Experimental analyses, interpretations, and conclusions.
+- Original figures, plots, tables, and visualizations.
+- Markdown cells and mathematical discussions within notebooks.
+- Original experimental data compilations, where copyright applies.
+
+You are free to share, reproduce, distribute, adapt, and build
+upon these materials for any purpose, including commercial use,
+subject to the terms of the license.
+
+You must provide appropriate attribution, retain applicable
+copyright notices, provide a link to the license, and indicate
+whether changes were made.
+
+The source code, including executable cells within Jupyter
+notebooks, is separately licensed under the MIT License.
+See the LICENSE file for details.
+
+Third-party materials remain subject to their respective licenses
+and applicable copyright protections.
+
+The complete and legally binding terms of this license are
+available at:
+
+https://creativecommons.org/licenses/by/4.0/legalcode
