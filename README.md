@@ -1,3 +1,6 @@
+[![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
+[![License: CC BY 4.0](https://img.shields.io/badge/Materials-CC%20BY%204.0-green.svg)](LICENSE-CC-BY-4.0)
+
 # Numerical Stability and Memorization in Two-Layer ReLU Networks: Revisiting a Finite-Sample Expressivity Construction
 
 Two-layer rectified linear (ReLU) networks can interpolate arbitrary labels on finite collections of distinct inputs. However, the mathematical existence of an interpolating network doesn't necessarily guarantee that its parameters can be computed and evaluated accurately using finite-precision arithmetic, nor that successful memorization will translate into generalization.
@@ -150,6 +153,53 @@ Experiment E5 uses the official MNIST training and test splits through Torchvisi
 Some configurations exhibit severe ill-conditioning or floating-point limitations. Reliability flags and recorded numerical failures are preserved where available, and descriptive numerical fits should not be interpreted as independently proved asymptotic laws.
 
 Statements labeled as propositions in the notebooks (the inverse-norm bounds in E2 and their consequences in E3 and E5) are proved; observed regularities, such as $\kappa_2\approx c/G(a)$ in E3, are empirical for the tested data.
+
+## License
+
+This repository uses separate licenses for its computational
+implementations and original research materials.
+
+### Source Code — MIT License
+
+All original source code, including numerical implementations,
+experimental procedures, visualization scripts, and executable
+code cells within Jupyter notebooks, is licensed under the
+[MIT License](LICENSE).
+
+Users are permitted to use, modify, and redistribute the source
+code under the terms of the MIT License.
+
+### Research Materials — CC BY 4.0
+
+
+
+These materials include:
+
+- The research manuscript and its corresponding LaTeX source files.
+- Original mathematical exposition, proofs, and derivations.
+- Experimental analysis, interpretations, and written conclusions.
+- Original figures, plots, tables, and visualizations.
+- Markdown cells and mathematical discussions within Jupyter notebooks.
+- Original experimental data compilations, where copyright applies.
+
+Users are free to share and adapt these materials, provided that
+appropriate attribution is given, a link to the license is included,
+and any modifications are indicated.
+
+### Academic Attribution
+
+If you use this repository's implementations, mathematical analysis,
+or experimental findings in your own research or academic work,
+please cite the corresponding manuscript or repository.
+
+### Third-Party Materials
+
+All referenced publications, external datasets, software libraries,
+and mathematical constructions originating from prior literature
+remain subject to their respective licenses and applicable copyright
+protections.
+
+Copyright © 2026 Candido Manuel Seneriches IV.
 
 ## References
 
