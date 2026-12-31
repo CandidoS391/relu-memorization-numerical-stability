@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use the code, mathematical analysis, or experimental results from this repository, please cite it using the metadata in this file."
+type: software
+title: "Numerical Stability and Memorization in Two-Layer ReLU Networks: Revisiting a Finite-Sample Expressivity Construction"
+authors:
+  - given-names: Candido Manuel
+    family-names: Seneriches
+    name-suffix: IV
+repository-code: "https://github.com/CandidoS391/relu-memorization-numerical-stability"
+abstract: >-
+  Research code and experimental results for a constructive two-layer ReLU
+  interpolation framework. Five Jupyter notebooks investigate matrix
+  conditioning, recurrence stability, projection geometry, floating-point
+  accuracy, and the effect of label structure on memorization and generalization.
+keywords:
+  - ReLU neural networks
+  - finite-sample interpolation
+  - numerical stability
+  - matrix conditioning
+  - floating-point arithmetic
+  - memorization
+license:
+  - MIT
+  - CC-BY-4.0

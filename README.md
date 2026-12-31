@@ -1,7 +1,8 @@
+# Numerical Stability and Memorization in Two-Layer ReLU Networks: Revisiting a Finite-Sample Expressivity Construction
+
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Materials-CC%20BY%204.0-green.svg)](LICENSE-CC-BY-4.0)
-
-# Numerical Stability and Memorization in Two-Layer ReLU Networks: Revisiting a Finite-Sample Expressivity Construction
+[![Citation: CFF](https://img.shields.io/badge/Citation-CFF-orange.svg)](CITATION.cff)
 
 Two-layer rectified linear (ReLU) networks can interpolate arbitrary labels on finite collections of distinct inputs. However, the mathematical existence of an interpolating network doesn't necessarily guarantee that its parameters can be computed and evaluated accurately using finite-precision arithmetic, nor that successful memorization will translate into generalization.
 
@@ -192,6 +193,18 @@ and any modifications are indicated.
 If you use this repository's implementations, mathematical analysis,
 or experimental findings in your own research or academic work,
 please cite the corresponding manuscript or repository.
+
+### BibTeX Citation
+
+Use this entry to cite the repository. [Citation metadata](CITATION.cff)
+
+```bibtex
+@misc{relu-memorization-numerical-stability,
+  author = {Seneriches, IV, Candido Manuel},
+  title  = {Numerical Stability and Memorization in Two-Layer {ReLU} Networks: Revisiting a Finite-Sample Expressivity Construction},
+  url    = {https://github.com/CandidoS391/relu-memorization-numerical-stability}
+}
+```
 
 ### Third-Party Materials
 
